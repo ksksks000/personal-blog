@@ -9,6 +9,7 @@ const dialogText = document.querySelector('.dialog-text');
 let previousFocus;
 
 function selectCategory(category) {
+  document.querySelector('.card-grid').classList.toggle('is-filtered', category !== 'all');
   for (const button of filters) {
     const active = button.dataset.filter === category;
     button.classList.toggle('active', active);
