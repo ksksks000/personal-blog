@@ -110,7 +110,7 @@ dialog.addEventListener('click', event => {
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => {
-  document.body.style.overflow = '';
+  document.body.style.overflow = document.querySelector('dialog[open]') ? 'hidden' : '';
   previousFocus?.focus({ preventScroll: true });
 });
 document.querySelector('.back-top').addEventListener('click', event => {

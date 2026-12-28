@@ -21,6 +21,9 @@ site/
   index.html   页面结构与手绘 SVG 插画
   styles.css   手绘风格和响应式布局
   script.js    分类筛选与预览弹窗
+  scrapbook.css 剪贴簿纸张与涂鸦细节
+  island.css   小岛地图与人物动效样式
+  island.js    道路寻路、人物行走与主题弹窗
   README.md    预览版本说明
 ```
 
