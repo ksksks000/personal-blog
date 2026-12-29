@@ -359,3 +359,54 @@ footer { border-top: 1px dashed #9ca68a; color: #8b927e; }
   footer { gap: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .content-card, .sketch-button { transition: none; } }
+
+/* A personal introduction on the left, the supplied character on the right. */
+.hero-with-person {
+  grid-template-columns: 1.12fr 1fr;
+  gap: 12px;
+  padding-top: 49px;
+  padding-bottom: 88px;
+}
+.hero-with-person .hero-copy { position: relative; z-index: 1; padding-bottom: 16px; }
+.hero-with-person h1 { font-size: clamp(37px, 4.15vw, 53px); }
+.hero-with-person .hero-description { max-width: 420px; }
+.hero-person { position: relative; width: 100%; padding-top: 10px; transform: rotate(1.5deg); }
+.portrait-cutout {
+  width: 114%;
+  margin: -5px 0 0 -7%;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse 73% 76% at 50% 44%, #000 56%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 73% 76% at 50% 44%, #000 56%, transparent 80%);
+  animation: portrait-float 6s ease-in-out infinite;
+}
+.hero-character { display: block; width: 80%; height: auto; margin-inline: auto; }
+.portrait-note { position: absolute; z-index: 1; top: 3px; left: -4px; font-size: 18px; color: #8b927e; transform: rotate(-8deg); }
+.portrait-note svg { position: absolute; left: 91%; top: 2px; width: 60px; height: 42px; fill: none; stroke: #9ba08b; stroke-width: 1.5; }
+.portrait-caption { position: relative; display: block; width: fit-content; margin: -23px auto 0 5%; padding-right: 0; font-size: 16px; color: #91957d; transform: rotate(-4deg); }
+.hero-with-person .margin-cat { bottom: -7px; right: 0; }
+@keyframes portrait-float { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-7px) rotate(.6deg); } }
+@media (max-width: 1050px) {
+  .hero-with-person { gap: 5px; padding-top: 55px; }
+  .hero-with-person h1 { font-size: 42px; }
+  .portrait-note { font-size: 16px; }
+  .portrait-caption { font-size: 14px; margin-top: -18px; }
+}
+@media (max-width: 800px) {
+  .hero-with-person { grid-template-columns: 1.1fr 1fr; padding-top: 63px; }
+  .hero-with-person h1 { font-size: 34px; }
+  .hero-with-person .hero-description { font-size: 12px; }
+  .portrait-note { top: -11px; font-size: 14px; }
+  .portrait-note svg { width: 42px; }
+  .portrait-caption { font-size: 12px; margin-top: -9px; }
+}
+@media (max-width: 570px) {
+  .hero-with-person { padding-top: 52px; padding-bottom: 98px; gap: 31px; }
+  .hero-with-person h1 { font-size: clamp(31px, 8vw, 42px); line-height: 1.65; }
+  .hero-with-person .hero-copy { padding-bottom: 0; }
+  .hero-person { width: 87%; max-width: 350px; margin: 0 auto; }
+  .portrait-cutout { width: 112%; margin-left: -6%; }
+  .portrait-note { top: 3px; left: -5px; font-size: 15px; }
+  .portrait-caption { font-size: 14px; margin-top: -13px; padding-right: 0; }
+  .hero-with-person .margin-cat { bottom: 4px; right: -3px; }
+}
+@media (prefers-reduced-motion: reduce) { .portrait-cutout { animation: none; } }
