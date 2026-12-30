@@ -1,0 +1,9 @@
+---
+import '../styles/detail.css';
+import '../styles/listing.css';
+import '../styles/editorial.css';
+import '../styles/markdown.css';
+import { siteConfig } from '../config';
+const { title = siteConfig.name, description = siteConfig.about, home = false } = Astro.props;
+---
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#faf8ed"/><title>{title}</title></head><body class:list={{'editorial-home': home}}><slot/></body></html>

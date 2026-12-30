@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { categories, publishedContent, url, postUrl } from '../../lib/content';
+import { siteConfig } from '../../config';
+export function getStaticPaths() { return categories.map(category => ({ params: { category: category.key }, props: { category } })); }
+const { category } = Astro.props;
+const entries = (await publishedContent()).filter(entry => entry.category === category.key);
+---
+<Layout title={`${category.label} · ${siteConfig.name}`}><Header back={url('#collection')} backLabel="返回收藏"/><main class="listing"><a class="back-link" href={url('#collection')}>← 回到小岛</a><header class="listing-header"><p class="entry-label">{siteConfig.name} / 内容列表</p><h1>{category.label}</h1><p>{category.description}</p></header><nav class="category-nav" aria-label="内容分类">{categories.map(item => <a href={url(`collections/${item.key}/`)} aria-current={item.key === category.key ? 'page' : undefined}>{item.label}</a>)}</nav><p class="list-count">共 {entries.length} 项</p><ul class="content-list">{entries.map(entry => <li><a class="list-entry" href={postUrl(entry)}><div><span class="entry-label">{category.label} · {entry.data.placeholder ? '内容待补充' : entry.data.date.toISOString().slice(0,10)}</span><h2>{entry.data.title}</h2><p>{entry.data.summary}</p></div><span class="entry-arrow" aria-hidden="true">↗</span></a></li>)}</ul>{entries.length === 0 && <p class="end-note">这里还没有内容，过阵子再来看看。</p>}</main><footer class="site-end">{siteConfig.name} · 保持好奇，偶尔发呆。</footer></Layout>

@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import { publishedContent, url } from '../../../lib/content';
+import { siteConfig } from '../../../config';
+export async function getStaticPaths() { return (await publishedContent()).map(entry => ({params: { category: entry.category, id: entry.id }, props: { entry }})); }
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+const back = url(`collections/${entry.category}/`);
+---
+<Layout title={`${entry.data.title} · ${siteConfig.name}`} description={entry.data.summary}><Header back={back} backLabel={`返回${entry.label}`}/><main class="reading-layout"><article class="post"><a class="back-link" href={back}>← 回到{entry.label}</a><header class="post-header"><a class="post-tag" href={back}>{entry.label}</a><h1>{entry.data.title}</h1><p class="post-meta">{entry.data.placeholder ? '内容占位 · 正文待补充' : entry.data.date.toISOString().slice(0,10)}{entry.data.tags.length > 0 && ` · ${entry.data.tags.join(' / ')}`}</p></header>{entry.data.summary && <p class="post-note">{entry.data.summary}</p>}<div class="markdown-body"><Content/></div><footer class="post-footer"><a href={back}>← 继续浏览{entry.label}</a><a href="#top" class="to-top">回到页首 ↑</a></footer></article>{toc.length > 0 && <aside class="toc" aria-label="文章目录"><p class="toc-label">这页写了什么</p><nav><ol>{toc.map(heading => <li class:list={{'toc-sub':heading.depth === 3}}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav><span class="toc-note">顺着目录，慢慢读。</span></aside>}</main><footer class="site-end">{siteConfig.name} · 保持好奇，偶尔发呆。</footer></Layout>
+<script>import '../../../scripts/detail.js';</script>
