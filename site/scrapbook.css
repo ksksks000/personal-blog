@@ -9,7 +9,15 @@ body {
   content: ''; position: absolute; top: 0; bottom: 0; left: 30px; width: 1px;
   background: #ca8d7a42; transform: rotate(-.13deg); pointer-events: none;
 }
-.header { position: relative; border: 0; height: 110px; }
+.header {
+  position: sticky; top: 0; z-index: 20; border: 0; height: 110px;
+  background: rgb(250 248 237 / 96%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+html { scroll-padding-top: 126px; }
+.collection { scroll-margin-top: 18px; }
+.header nav > a, .header .about-button { white-space: nowrap; }
 .header::after {
   content: ''; position: absolute; left: -3px; right: -2px; bottom: 0; height: 4px;
   border-top: 1.5px solid #82908783; border-bottom: 1px solid #a5ad9766;
@@ -287,6 +295,7 @@ footer { border-top: 1px dashed #9ca68a; color: #8b927e; }
   .page { padding: 0 23px; }
   .page::before { left: 10px; }
   .header { height: 82px; }
+  html { scroll-padding-top: 98px; }
   .brand { font-size: 25px; }
   .header nav { gap: 19px; font-size: 14px; }
   .hero { display: flex; padding: 52px 0 95px; gap: 25px; }

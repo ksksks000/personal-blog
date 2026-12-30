@@ -91,11 +91,6 @@ function openPreview(data, art) {
   dialog.scrollTop = 0;
 }
 
-for (const button of document.querySelectorAll('[data-preview]')) {
-  button.addEventListener('click', () => {
-    openPreview(previews[button.dataset.preview], button.querySelector('.card-art'));
-  });
-}
 for (const button of document.querySelectorAll('[data-about]')) {
   button.addEventListener('click', () => openPreview({
     type: '关于这座小岛', title: '嗨，很高兴认识你！',
@@ -118,3 +113,6 @@ document.querySelector('.back-top').addEventListener('click', event => {
   window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   document.querySelector('.brand').focus({ preventScroll: true });
 });
+
+const initialCategory = new URLSearchParams(location.search).get("category");
+if (filters.some(button => button.dataset.filter === initialCategory)) selectCategory(initialCategory);
