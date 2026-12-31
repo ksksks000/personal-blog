@@ -168,14 +168,14 @@ draft: false
 
 ## 图片与视频
 
-把素材分别放到 `public/assets/images/` 和 `public/assets/videos/`，然后在详情 Markdown 中使用相对路径引用（从详情页地址向上三级，兼容 GitHub Pages 的子路径部署）：
+把素材分别放到 `public/assets/images/` 和 `public/assets/videos/`。在 Markdown 中引用时，网址以站点的部署子路径 `/personal-blog/` 开头。
 
 ```markdown
-![项目截图](../../../assets/images/demo.png)
+![项目截图](/personal-blog/assets/images/demo.png)
 ```
 
 ```html
-<video controls preload="metadata" src="../../../assets/videos/demo.mp4"></video>
+<video controls preload="metadata" src="/personal-blog/assets/videos/demo.mp4"></video>
 ```
 
 - 路径使用正斜杠 `/`，不要写电脑上的磁盘路径。
@@ -229,7 +229,7 @@ export default defineConfig({
 检查对应 Markdown 文件的 frontmatter 是否包含 `title` 和合法的 `date`，`tags` 是否为数组写法（如 `[Python, 学习]`），以及是否误用了中文标点。
 
 **详情页图片或视频不显示？**
-确认文件已放在 `public/assets/images/` 或 `public/assets/videos/` 下，且 Markdown 中使用的是 `../../../assets/...` 形式的相对路径和正斜杠。
+确认文件已放在 `public/assets/images/` 或 `public/assets/videos/` 下，且 Markdown 中使用 `/personal-blog/assets/...` 形式的网址。如果修改了部署子路径，也要更新素材网址的前缀。
 
 **推送后网站没有更新？**
 到仓库 **Actions** 页面查看最近一次工作流的运行结果；失败时点进日志查看具体步骤。
